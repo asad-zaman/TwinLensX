@@ -16,7 +16,10 @@ app only on its own system, so `all` makes whatever the computer it runs on can.
 | `linux` | `.tar.gz`, and `.deb` where `dpkg-deb` exists | Linux | clang, cmake, ninja-build, pkg-config, libgtk-3-dev |
 | `android` | `.apk` | any of them | Android SDK |
 
-On a Mac, `./build_mac.sh` builds the app and installs it in `~/Applications`.
+The build uses the Flutter that the `dart` command belongs to. With several versions installed,
+start it with the full path, such as `~/flutter/bin/dart tool/build.dart macos`.
+
+On a Mac, `./build_mac.sh` builds the app and installs it in `~/Applications`. To choose a Flutter there: `FLUTTER=~/flutter/bin/flutter ./build_mac.sh`.
 
 ## Release on GitHub
 

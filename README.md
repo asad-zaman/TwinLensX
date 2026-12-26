@@ -11,7 +11,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux%20%7C%20Android-7c3aed" alt="macOS, Windows, Linux and Android">
-  <img src="https://img.shields.io/badge/Flutter-3.35-02569B?logo=flutter" alt="Flutter 3.35">
+  <img src="https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter" alt="Flutter 3.50">
 </p>
 
 <picture>
@@ -61,7 +61,7 @@ Download the file for your system from [Releases](../../releases), or [build it 
 
 | System | File | Then |
 |---|---|---|
-| macOS (Apple silicon and Intel) | `.dmg` | Drag TwinLensX to Applications |
+| macOS 12 or newer (Apple silicon and Intel) | `.dmg` | Drag TwinLensX to Applications |
 | Windows (64-bit) | `-setup.exe` | Run it |
 | Debian, Ubuntu | `.deb` | `sudo apt install ./TwinLensX-*.deb` |
 | Other Linux | `.tar.gz` | Unpack it and run `twinlens` |
@@ -134,7 +134,7 @@ Click a line to type in it. Drag over lines, or Shift-click, to select several; 
 
 ## Development
 
-You need [Flutter](https://docs.flutter.dev/get-started/install) 3.35.
+You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 or newer.
 
 ```sh
 flutter run -d macos          # or windows, linux

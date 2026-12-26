@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The colours of the logo. Left is blue and right is violet, there and all through the app.
 const brandBlue = Color(0xFF0B6BFF), brandViolet = Color(0xFF9A1FF0);

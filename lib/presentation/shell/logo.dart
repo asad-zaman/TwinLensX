@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The logo above the start screen. Its pictures, and the app icons, are made
 /// from tool/logo.webp and tool/name.webp by tool/make_icons_test.dart.

@@ -7,7 +7,7 @@ const allowed = {
   'domain': ['domain', 'dart:'],
   'application': ['application', 'domain', 'dart:', 'package:riverpod/'],
   'data': ['data', 'domain', 'dart:', 'package:flutter/services.dart'],
-  'presentation': ['presentation', 'application', 'domain', 'dart:', 'package:flutter/', 'package:flutter_riverpod/'],
+  'presentation': ['presentation', 'application', 'domain', 'dart:', 'package:flutter/', 'package:material_ui/', 'package:flutter_riverpod/'],
 };
 
 void main() {

@@ -10,6 +10,12 @@ class Problem implements Exception {
 }
 
 final slash = Platform.pathSeparator;
+
+/// The Flutter that this Dart belongs to, or else the one the system finds.
+final flutter = () {
+  final own = '${File(Platform.resolvedExecutable).parent.parent.parent.parent.path}${slash}flutter${Platform.isWindows ? '.bat' : ''}';
+  return File(own).existsSync() ? own : 'flutter';
+}();
 final root = File.fromUri(Platform.script).absolute.parent.parent.path;
 final dist = '$root${slash}dist';
 final version = () {
@@ -61,7 +67,7 @@ Future<void> run(String command, List<String> arguments) async {
   try {
     // On Windows flutter is a script, which only the shell can start.
     final process = await Process.start(command, arguments,
-        workingDirectory: root, mode: ProcessStartMode.inheritStdio, runInShell: Platform.isWindows && command == 'flutter');
+        workingDirectory: root, mode: ProcessStartMode.inheritStdio, runInShell: Platform.isWindows && command == flutter);
     code = await process.exitCode;
   } on ProcessException catch (e) {
     throw Problem('Could not start $command: ${e.message}');
@@ -89,7 +95,7 @@ String output(String ending) {
 }
 
 Future<List<String>> macos() async {
-  await run('flutter', ['build', 'macos', '--release']);
+  await run(flutter, ['build', 'macos', '--release']);
   final image = output('macos.dmg');
   await staged((folder) async {
     // The folder itself becomes the disk, which everyone has to be able to open.
@@ -104,14 +110,14 @@ Future<List<String>> macos() async {
 }
 
 Future<List<String>> android() async {
-  await run('flutter', ['build', 'apk', '--release']);
+  await run(flutter, ['build', 'apk', '--release']);
   final package = output('android.apk');
   File('$root/build/app/outputs/flutter-apk/app-release.apk').copySync(package);
   return [package];
 }
 
 Future<List<String>> windows() async {
-  await run('flutter', ['build', 'windows', '--release']);
+  await run(flutter, ['build', 'windows', '--release']);
   final release = ['x64', 'arm64']
       .map((a) => '$root\\build\\windows\\$a\\runner\\Release')
       .firstWhere((p) => File('$p\\$binary.exe').existsSync(), orElse: () => throw Problem('The built app was not found.'));
@@ -177,7 +183,7 @@ Filename: "{app}\\$binary.exe"; Description: "Open $app"; Flags: nowait postinst
 }
 
 Future<List<String>> linux() async {
-  await run('flutter', ['build', 'linux', '--release']);
+  await run(flutter, ['build', 'linux', '--release']);
   final (machine, bundle) = [for (final a in ['x64', 'arm64']) (a, '$root/build/linux/$a/release/bundle')]
       .firstWhere((e) => File('${e.$2}/$binary').existsSync(), orElse: () => throw Problem('The built app was not found.'));
   final archive = output('linux-$machine.tar.gz');

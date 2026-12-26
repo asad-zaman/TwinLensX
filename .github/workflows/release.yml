@@ -15,7 +15,7 @@ concurrency:
   group: release-${{ github.ref }}
 
 env:
-  FLUTTER_VERSION: 3.35.3
+  FLUTTER_VERSION: 3.50.4
 
 defaults:
   run:
@@ -23,7 +23,7 @@ defaults:
 
 jobs:
   test:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
@@ -53,7 +53,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { platform: macos, runner: macos-15, files: .dmg }
+          - { platform: macos, runner: macos-26, files: .dmg }
           # This one comes with Inno Setup and the Visual Studio that this Flutter knows.
           - { platform: windows, runner: windows-2022, files: -setup.exe }
           # An older Ubuntu, because the app runs only on systems at least as new as this one.

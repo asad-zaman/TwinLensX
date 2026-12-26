@@ -2,7 +2,7 @@
 # Builds the release app and installs it in ~/Applications.
 set -e
 cd "$(dirname "$0")"
-flutter build macos --release
+"${FLUTTER:-flutter}" build macos --release
 mkdir -p "$HOME/Applications"
 rm -rf "$HOME/Applications/TwinLensX.app"
 cp -R build/macos/Build/Products/Release/twinlens.app "$HOME/Applications/TwinLensX.app"
