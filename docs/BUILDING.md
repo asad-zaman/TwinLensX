@@ -11,7 +11,7 @@ app only on its own system, so `all` makes whatever the computer it runs on can.
 
 | Platform | Result | Runs on | Needs besides Flutter |
 |---|---|---|---|
-| `macos` | `.dmg` for Apple silicon and Intel | macOS | Xcode |
+| `macos` | `-apple-silicon.dmg` and `-intel.dmg` | macOS | Xcode |
 | `windows` | `-setup.exe`, or `.zip` without Inno Setup | Windows | Visual Studio 2022 with C++, [Inno Setup 6](https://jrsoftware.org/isinfo.php) |
 | `linux` | `.tar.gz`, and `.deb` where `dpkg-deb` exists | Linux | clang, cmake, ninja-build, pkg-config, libgtk-3-dev |
 | `android` | `.apk` | any of them | Android SDK |

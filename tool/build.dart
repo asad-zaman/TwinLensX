@@ -94,19 +94,39 @@ String output(String ending) {
   return path;
 }
 
+/// One disk image for each kind of Mac. An app for both would carry an Intel half, which any Intel
+/// program, such as an old build of git, starts even on an Apple silicon Mac. macOS then warns about it.
 Future<List<String>> macos() async {
   await run(flutter, ['build', 'macos', '--release']);
-  final image = output('macos.dmg');
-  await staged((folder) async {
-    // The folder itself becomes the disk, which everyone has to be able to open.
-    await run('chmod', ['755', folder]);
-    // ditto keeps the signature and the links inside the app.
-    await run('ditto', ['$root/build/macos/Build/Products/Release/$binary.app', '$folder/$app.app']);
-    await run('codesign', ['--verify', '--deep', '--strict', '$folder/$app.app']);
-    Link('$folder/Applications').createSync('/Applications');
-    await run('hdiutil', ['create', '-quiet', '-volname', app, '-srcfolder', folder, '-fs', 'HFS+', '-format', 'UDZO', image]);
-  });
-  return [image];
+  final images = <String>[];
+  for (final (machine, name) in [('arm64', 'apple-silicon'), ('x86_64', 'intel')]) {
+    final image = output('macos-$name.dmg');
+    await staged((folder) async {
+      // The folder itself becomes the disk, which everyone has to be able to open.
+      await run('chmod', ['755', folder]);
+      // ditto keeps the links inside the app.
+      final bundle = '$folder/$app.app', inside = '$bundle/Contents';
+      await run('ditto', ['$root/build/macos/Build/Products/Release/$binary.app', bundle]);
+      final frameworks = Directory('$inside/Frameworks').listSync().map((f) => f.path).toList();
+      for (final file in Directory(inside).listSync(recursive: true, followLinks: false).whereType<File>()) {
+        final has = await Process.run('lipo', ['-archs', file.path]);
+        if (has.exitCode != 0) continue; // Not a program.
+        if (!'${has.stdout}'.split(RegExp(r'\s+')).contains(machine)) {
+          throw Problem('${file.path} was not built for $machine.');
+        }
+        if ('${has.stdout}'.trim() != machine) await run('lipo', [file.path, '-thin', machine, '-output', file.path]);
+      }
+      // Changing the programs broke their signatures. The app's own comes last, as it covers the others.
+      for (final part in [...frameworks, bundle]) {
+        await run('codesign', ['--force', '--sign', '-', '--preserve-metadata=entitlements', part]);
+      }
+      await run('codesign', ['--verify', '--deep', '--strict', bundle]);
+      Link('$folder/Applications').createSync('/Applications');
+      await run('hdiutil', ['create', '-quiet', '-volname', app, '-srcfolder', folder, '-fs', 'HFS+', '-format', 'UDZO', image]);
+    });
+    images.add(image);
+  }
+  return images;
 }
 
 Future<List<String>> android() async {

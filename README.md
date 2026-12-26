@@ -61,7 +61,8 @@ Download the file for your system from [Releases](../../releases), or [build it 
 
 | System | File | Then |
 |---|---|---|
-| macOS 12 or newer (Apple silicon and Intel) | `.dmg` | Drag TwinLensX to Applications |
+| macOS 12 or newer, Apple silicon | `-apple-silicon.dmg` | Drag TwinLensX to Applications |
+| macOS 12 or newer, Intel | `-intel.dmg` | The same |
 | Windows (64-bit) | `-setup.exe` | Run it |
 | Debian, Ubuntu | `.deb` | `sudo apt install ./TwinLensX-*.deb` |
 | Other Linux | `.tar.gz` | Unpack it and run `twinlens` |
@@ -140,7 +141,7 @@ You need [Flutter](https://docs.flutter.dev/get-started/install) 3.50 or newer.
 flutter run -d macos          # or windows, linux
 flutter analyze
 flutter test
-dart tool/build.dart macos    # makes a dmg in dist/
+dart tool/build.dart macos    # makes the dmgs in dist/
 ```
 
 [Building and releasing](docs/BUILDING.md) covers every platform, signing and the GitHub workflow.
