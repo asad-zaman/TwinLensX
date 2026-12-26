@@ -22,9 +22,11 @@ defaults:
     shell: bash
 
 jobs:
-  test:
+  # Tests and the macOS build share one machine: GitHub often has no second Mac free.
+  macos:
+    name: tests, macos
     runs-on: macos-26
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - name: The tag must match the version in pubspec.yaml
@@ -42,9 +44,15 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - run: flutter analyze
       - run: flutter test
+      - run: dart tool/build.dart macos
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TwinLensX-macos
+          path: dist/*.dmg
+          if-no-files-found: error
 
   build:
-    needs: test
+    needs: macos
     name: ${{ matrix.platform }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
@@ -53,7 +61,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { platform: macos, runner: macos-26, files: .dmg }
           # This one comes with Inno Setup and the Visual Studio that this Flutter knows.
           - { platform: windows, runner: windows-2022, files: -setup.exe }
           # An older Ubuntu, because the app runs only on systems at least as new as this one.
